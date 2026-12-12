@@ -10,7 +10,7 @@ export default defineConfig(({ command }) => ({
     // The Cloudflare plugin spawns workerd, which cannot start on some
     // Windows machines. Keep it for production builds, skip it in dev so
     // `bun run dev` still serves the app.
-    ...(command === 'build' ? [cloudflare()] : []),
+    ...(command === 'build' && process.env.VERCEL !== '1' ? [cloudflare()] : []),
   ],
   server: { port: 5309, strictPort: false },
 }))
